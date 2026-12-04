@@ -209,15 +209,6 @@ Keep Herdr's built-in hook in the array and append this as a second entry.
 
 The entry belongs in Claude's settings. The script sends `resume_argv` to Herdr after Claude supplies the actual session ID. Running the hook in the background gives Herdr time to detect Claude in the pane while the hook retries if needed. [Claude Code hook reference](https://code.claude.com/docs/en/hooks#sessionstart)
 
-## Step 4: Register Existing Conversations and Test Restore
+## Step 4: Register Existing Conversations
 
 I kept my existing Herdr panes. For a conversation that was already open, I could use `/exit` to return to the pane's shell, run `cwork --resume` or `chome --resume`, and select the same conversation. That gives the hook a chance to register it. Any new session launched with either alias runs the hook at startup.
-
-To check restore, run `herdr --session claude-restore-test` from a terminal outside Herdr. Start one conversation under each profile and leave both panes open. From a second terminal outside Herdr, stop only the named test server, then open it again.
-
-```bash
-herdr --session claude-restore-test server stop
-herdr --session claude-restore-test
-```
-
-Check that each pane reopened its original conversation under the right account. A client detach and reattach keeps the existing Claude processes running, so the server restart is what exercises the saved resume commands.
